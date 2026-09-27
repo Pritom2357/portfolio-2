@@ -336,7 +336,8 @@ const Portfolio = () => {
                 <a href="https://blogging.pritombiswas.com/" target="_blank" rel="noreferrer" className="contact-pill" title="Blog" aria-label="Blog">
                   <BlogIcon className="w-4 h-4" />
                 </a>
-                <a href="/Pritom_Biswas_CV.pdf" target="_blank" rel="noreferrer" className="contact-pill" title="CV" aria-label="Open my CV">
+                {/* bump ?v= whenever the CV changes so browsers drop their cached copy */}
+                <a href="/Pritom_Biswas_CV.pdf?v=20260928" target="_blank" rel="noreferrer" className="contact-pill" title="CV" aria-label="Open my CV">
                   <FaFileAlt className="w-4 h-4" />
                 </a>
               </div>
