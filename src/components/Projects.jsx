@@ -13,6 +13,7 @@ import articulateImg from '../assets/articulate-ai.png';
 import dlSprintImg from '../assets/dl-sprint.png';
 import rxSenseImg from '../assets/rxsense.png';
 import astroKriegImg from '../assets/astrokrieg.png';
+import fahrenheitImg from '../assets/fahrenheit.png';
 
 // Map project names to uploaded asset images (no entry = text placeholder)
 const imageMap = {
@@ -20,6 +21,7 @@ const imageMap = {
   'DL Sprint 4.0 — Bengali ASR + Diarization': dlSprintImg,
   'RxSense': rxSenseImg,
   'AstroKrieg': astroKriegImg,
+  'Fahrenheit': fahrenheitImg,
   'PawPal': pawProtectorImg,
   'Resource Base (Full Stack)': resourceBaseImg,
   'Auto Drive Downloader': autoDriveImg,

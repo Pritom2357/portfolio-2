@@ -39,6 +39,15 @@
     ]
   },
   {
+    "projectName": "Fahrenheit",
+    "description": "A survival space shooter where <strong>temperature is the resource</strong>. Freeze and you can generate snowballs that lock enemies in place; overheat and you throw plasma balls that wipe out whole groups. Or give up free movement entirely with the <strong>orbit mechanic</strong> — lock yourself around a star and drag enemies into it with gravity pulls. The war is already lost; you're just surviving it, phase by phase. Built in Unity 6 with <strong>team Expedition 23</strong>, the same crew as AstroKrieg.",
+    "tags": ["Unity 6", "C#", "Game Jam", "2D"],
+    "categories": ["Development"],
+    "repoLinks": [
+      { "label": "GitHub", "url": "https://github.com/naPHYSICbal31/Fahrenheit" }
+    ]
+  },
+  {
     "projectName": "AstroKrieg",
     "description": "A momentum-based <strong>2D space shooter</strong> made for the IUT 12th ICT Fest 2026 GameJam in Unity 6. Ricochet off balls, reflect enemy fire back at them, three levels and a boss. Built in a few days with my teammates as <strong>team Expedition 23</strong>.",
     "tags": ["Unity 6", "C#", "Game Jam", "2D"],
