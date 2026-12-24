@@ -257,23 +257,11 @@ const Portfolio = () => {
               </div>
               <div className="flex-1 min-w-0">
                 <h2 className="text-lg md:text-xl lg:text-2xl text-ink mb-2">Who am I?</h2>
-                <p className="whoami-copy text-ink/85 leading-relaxed text-xs md:text-sm line-clamp-4 md:line-clamp-none transition-all duration-300">
+                <p className="whoami-copy text-ink/85 leading-relaxed text-sm md:text-lg lg:text-xl transition-all duration-300">
                   I'm a CSE student at BUET moving from <span className="text-navy font-bold whoami-underline">software engineering</span> into
                   <span className="text-violet font-bold whoami-underline"> AI/ML research</span>.
                   I work on Bengali speech, MRI scans and language models.
                 </p>
-                <ul className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  {[
-                    ['10th of 107', 'teams at finding who spoke in Bengali audio, DL Sprint 4.0'],
-                    ['Top 10%', 'of 1,754 teams at predicting wildfire threats, WiDS Datathon 2026'],
-                    ['99.9% right', 'on 5-digit multiplication, by a Transformer I wrote from scratch'],
-                  ].map(([value, label]) => (
-                    <li key={value} className="border-2 border-ink rounded-md px-2.5 py-1.5 bg-cream">
-                      <span className="block font-display text-sm md:text-base text-ink">{value}</span>
-                      <span className="block text-[0.7rem] md:text-xs text-ink/85 leading-snug">{label}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
             </div>
             {/* Decorative corner */}
@@ -378,7 +366,7 @@ const Portfolio = () => {
               aria-label="Read our paper on arXiv: Bengali long-form speech transcription and speaker diarization"
             >
               <SiArxiv className="w-[clamp(1.5rem,4vw,2.5rem)] h-[clamp(1.5rem,4vw,2.5rem)] text-ink mb-2 group-hover:-rotate-6 transition-transform" />
-              <span className="text-ink font-bold uppercase tracking-[0.12em] text-[clamp(0.6rem,1.1vw,0.75rem)]">First paper, 2026</span>
+              <span className="text-ink font-bold uppercase tracking-[0.12em] text-[clamp(0.6rem,1.1vw,0.75rem)]">Co-authored papers</span>
               <span className="font-display text-[clamp(0.875rem,1.7vw,1.15rem)] text-paper leading-snug mt-1">
                 Turning long Bengali recordings into who said what
               </span>

@@ -19,7 +19,7 @@
     "problem": "Turning short, clean speech into text is easy today. An hour of noisy Bengali talk with several speakers is much harder.",
     "solution": "A system that separates voices from background noise, writes down the speech, and marks who spoke when.",
     "thinking": "Clean the sound first, cut it where people pause, then remove phrases the model repeats by mistake.",
-    "result": "10th of 107 teams for finding who spoke, 29th of 124 for the text (DL Sprint 4.0). We published it as my first paper.",
+    "result": "10th of 107 teams for finding who spoke, 29th of 124 for the text (DL Sprint 4.0). We published it as a co-authored paper.",
     "team": "Epshita Jahan, Khandoker Md Tanjinul Islam, Tafsir Al Nafin",
     "tags": ["PyTorch", "Whisper", "pyannote", "Demucs", "Speech"],
     "links": [
