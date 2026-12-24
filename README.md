@@ -23,7 +23,7 @@ A small website that answers it in plain words. The first screen says who I am, 
 
 - **Research first.** Projects are grouped, and AI/ML research comes before apps, software and games.
 - **Show, then tell.** Every project has a picture, and no picture is cut to fit.
-- **Don't make people wait.** Rows below the fold used to queue up for their entrance animation. Now all 25 projects are ready in under two seconds.
+- **Don't make people wait.** Rows below the fold used to queue up for their entrance animation. Now all 25 projects are ready about two and a half seconds after a first visit.
 - **One place to edit.** All project text lives in [`src/data/projects.json`](src/data/projects.json). Adding a project means one entry there and one picture in `src/assets/projects/`.
 
 ## Run it
