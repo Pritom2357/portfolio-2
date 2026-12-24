@@ -1,0 +1,123 @@
+% Build: xelatex Pritom_Biswas_CV.tex, then copy the PDF to public/ and bump ?v= in src/components/Portfolio.jsx
+% One column, Arial, no icons or tables: applicant tracking systems read this as plain text.
+% No semicolons in the text: Arial's glyph copies out as a Greek question mark.
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,top=1.2cm,bottom=1.1cm,left=1.7cm,right=1.7cm]{geometry}
+\usepackage{fontspec}\setmainfont{Arial}[Ligatures=NoCommon]
+\usepackage{enumitem,titlesec,xcolor,needspace}
+\usepackage[hidelinks,pdftitle={Pritom Biswas - CV - AI/ML Research and Software Engineering},pdfauthor={Pritom Biswas},pdfsubject={Curriculum Vitae},pdfkeywords={machine learning, deep learning, speech recognition, speaker diarization, medical imaging, LLM, RAG, PyTorch, Python, software engineering}]{hyperref}
+\definecolor{accent}{HTML}{2C4A7A}
+\pagestyle{empty}\setlength{\parindent}{0pt}\raggedright\emergencystretch=2em\hyphenpenalty=10000
+\titleformat{\section}{\bfseries\fontsize{11.5}{13}\selectfont\color{accent}}{}{0pt}{}[{\vspace{-5pt}\color{accent}\rule{\linewidth}{0.7pt}}]
+\titlespacing{\section}{0pt}{7pt}{1.5pt}
+\setlist[itemize]{leftmargin=1.15em,itemsep=1.6pt,topsep=1.6pt,parsep=0pt,label=\textbullet}
+\newcommand{\entry}[2]{\Needspace{4\baselineskip}\vspace{3.6pt}\textbf{#1}\hfill #2\par}
+\newcommand{\sub}[1]{{\color{black!72}#1}\par}
+\newcommand{\lnk}[2]{\href{https://#1}{\color{accent}#2}}
+\begin{document}\fontsize{9.7}{12.3}\selectfont
+
+{\centering{\fontsize{20}{23}\selectfont\bfseries Pritom Biswas}\par\vspace{3pt}
+AI/ML Research and Software Engineering\par\vspace{3pt}
+Dhaka, Bangladesh | +880 1753-861838 | \href{mailto:pritombiswas9999@gmail.com}{pritombiswas9999@gmail.com}\par
+\lnk{pritombiswas.com}{pritombiswas.com} | \lnk{github.com/Pritom2357}{github.com/Pritom2357} | \lnk{www.linkedin.com/in/pritom-biswas-11b098315}{linkedin.com/in/pritom-biswas-11b098315}\par
+\lnk{www.kaggle.com/pritom2357}{kaggle.com/pritom2357} | \lnk{huggingface.co/pritombiswas9999}{huggingface.co/pritombiswas9999}\par}
+
+\section{SUMMARY}
+Computer science undergraduate at BUET moving from software engineering into AI/ML research. Co-author of an arXiv paper on Bengali speech recognition and speaker diarization. Trains and tests deep learning models for speech and language, builds tools for MRI reconstruction, and has placed 10th of 107 and 169th of 1,754 with Kaggle teams. Brings nearly two years of part-time professional experience building software in Python, TypeScript and Node.js.
+
+\section{PUBLICATION}
+\textbf{An Investigation Into Various Approaches For Bengali Long-Form Speech Transcription and Bengali Speaker Diarization}\par
+Epshita Jahan, Khandoker Md Tanjinul Islam, \textbf{Pritom Biswas}, Tafsir Al Nafin. arXiv preprint, March 2026. \lnk{arxiv.org/abs/2603.03158}{arxiv.org/abs/2603.03158}
+
+\section{RESEARCH EXPERIENCE}
+\entry{kSight: MRI Reconstruction from Raw Scanner Signals}{Aug 2026 -- Sep 2026}
+\sub{\lnk{github.com/Pritom2357/log_synthesis_mri_kspace}{github.com/Pritom2357/log\_synthesis\_mri\_kspace} | Python, NumPy, SciPy, scikit-image, PySide6}
+\begin{itemize}
+\item Built a desktop simulator that turns raw k-space data from a 0.3 T MRI scanner into brain images and shows how faster or noisier scans change them, with a median of 42 ms per update.
+\item Implemented phase-aligned averaging that raised the signal-to-noise ratio from 7.1 to 11.3 over three repeated scans, close to the theoretical limit.
+\item Showed that with the same 25\% of the data, scanning from the centre outward scores 0.75 in structural similarity (SSIM), against 0.10 for top-down order.
+\end{itemize}
+\entry{Hallucination Detection for Bengali Language Models}{Jul 2026}
+\sub{Kaggle competition, team entry | \lnk{huggingface.co/pritombiswas9999/banglabert-large-hallu}{huggingface.co/pritombiswas9999/banglabert-large-hallu} | PyTorch, BanglaBERT, FAISS}
+\begin{itemize}
+\item Fine-tuned BanglaBERT-large to judge whether an AI-generated answer is true or invented, using 95,280 balanced examples that cover wrong names, invented facts and questions with no answer.
+\item Built a FAISS search index to look up evidence, and placed 77th of 222 teams. Released the models and training data openly.
+\end{itemize}
+\entry{Training a Transformer from Scratch to Multiply}{Mar 2026}
+\sub{Independent project | \lnk{huggingface.co/spaces/pritombiswas9999/Multiplicaton-by-Transformer}{huggingface.co/spaces/pritombiswas9999/Multiplicaton-by-Transformer} | PyTorch}
+\begin{itemize}
+\item Tested whether a small language model can learn exact arithmetic, by implementing a 37.8M-parameter decoder-only Transformer without pretrained weights. After early designs failed, single-digit tokens, reversed answers and easy-to-hard training made it learn.
+\item Reached 99.9\% exact-match accuracy on 2,000 random 5-digit by 5-digit problems, and found attention heads that move along the digits much like long multiplication.
+\end{itemize}
+\entry{Bengali Long-Form Speech Recognition and Speaker Diarization, DL Sprint 4.0}{Feb 2026 -- Mar 2026}
+\sub{Kaggle competition, BUET CSE Fest 2026, team of 4 | PyTorch, Whisper, pyannote, Demucs, Hugging Face}
+\begin{itemize}
+\item Built a pipeline with the team that separates voices from noise, transcribes hour-long recordings with a Whisper model fine-tuned on Bengali, and labels each speaker with a fine-tuned pyannote model.
+\item Reached a word error rate of 0.38 and a diarization error rate of 0.27 on the private leaderboards, placing 10th of 107 teams in diarization and 29th of 124 in transcription.
+\end{itemize}
+
+\section{PROFESSIONAL EXPERIENCE}
+\entry{Software Developer (part-time), Free Pixel Games Ltd.}{Jan 2025 -- Present}
+\sub{Remote / Dhaka | Node.js, PostgreSQL, React, Unity, C\#, Ollama, Firebase}
+\begin{itemize}
+\item Built an internal analytics tool that answers plain-English questions about revenue, sessions and crashes from game data, using intent matching and a small language model hosted locally with Ollama.
+\item Shipped Raptor Sweep, a browser game in React and Canvas, with A/B tests through Firebase Remote Config, usage tracking and a PostgreSQL leaderboard.
+\item Develop backend features and Unity gameplay, and review teammates' code.
+\end{itemize}
+
+\section{PROJECTS}
+\entry{Articulate AI: Spoken-English Coach for Bengali Speakers}{Jun 2026 -- Jul 2026}
+\sub{\lnk{github.com/Pritom2357/articulate-ai}{github.com/Pritom2357/articulate-ai} | Team of 4 | React, Node.js, PostgreSQL, Azure Speech, OpenAI API}
+\begin{itemize}
+\item Developed the audio pipeline, which removes noise and scores each sound, including those that Bengali speakers often mispronounce, even in free IELTS-style speech.
+\item Designed review scheduling that brings words back based on how well they were spoken, across 40 lessons and 7,640 words.
+\item Deployed the system with Docker and GitHub Actions to a DigitalOcean server.
+\end{itemize}
+\entry{RxSense: Prescription and Lab Report Assistant}{May 2026 -- Jun 2026}
+\sub{\lnk{github.com/summertimesadness555349/RxSense}{github.com/summertimesadness555349/RxSense} | Team project | Node.js, PostgreSQL, Python, LangChain, OpenAI API, RAG}
+\begin{itemize}
+\item Built the prescription reader and lab-report analyzer, which explain medical documents in plain language and cite sources through retrieval-augmented generation (RAG) over MedlinePlus.
+\item Delivered the backend, the Python service and the deployment through 20 merged pull requests.
+\end{itemize}
+\entry{PawPal: Pet Health Assistant}{Dec 2025 -- Jan 2026}
+\sub{\lnk{github.com/Pritom2357/Paw-Protector}{github.com/Pritom2357/Paw-Protector} | Team of 4 | React, Node.js, PostgreSQL, vector database, Hugging Face}
+\begin{itemize}
+\item Led system design and AI orchestration for a chat assistant that answers from each pet's own records, paired with an image classifier for disease detection. Built by the team in about two weeks.
+\end{itemize}
+\entry{Applied Machine Learning on Tabular Data}{Nov 2025 -- Jan 2026}
+\sub{\lnk{github.com/Pritom2357/kaggle-and-ML}{github.com/Pritom2357/kaggle-and-ML} | \lnk{github.com/Pritom2357/insurance_charge_predictor}{github.com/Pritom2357/insurance\_charge\_predictor} | scikit-learn, CatBoost, XGBoost, pandas}
+\begin{itemize}
+\item Compared eight models on Kaggle's Spaceship Titanic task, reaching 80\% accuracy in 5-fold cross-validation.
+\item Cut the average error of a linear regression baseline by 43\% in predicting insurance charges with a stacked ensemble (R\textsuperscript{2} 0.88 on held-out data), and served it as a web app with Gradio.
+\end{itemize}
+\entry{Valerix: Failure-Tolerant Order System}{Jan 2026 -- Feb 2026}
+\sub{\lnk{github.com/Short-Potatoes/Valerix}{github.com/Short-Potatoes/Valerix} | Hackathon, team of 3, 35 of 58 commits | Node.js, Kafka, PostgreSQL, Docker, Kubernetes, Prometheus}
+\begin{itemize}
+\item Engineered microservices that keep stock counts correct when requests are delayed, repeated or lost, and tested them against failures injected on purpose.
+\end{itemize}
+
+\section{OPEN SOURCE}
+\begin{itemize}
+\item \textbf{Dreamshift} (AI agent platform, 400+ GitHub stars): 2 merged pull requests, fixing scheduled chats that dropped off a list and stale calendar errors. Dec 2026.
+\item \textbf{PictoPy} (AOSSIE, AI photo gallery, 350+ GitHub stars): 2 merged pull requests, fixing a stuck dark-mode setting and adding accessibility labels. Oct 2025.
+\end{itemize}
+
+\section{EDUCATION}
+\entry{B.Sc. in Computer Science and Engineering}{Aug 2024 -- Present}
+Bangladesh University of Engineering and Technology (BUET), Dhaka\par
+Relevant coursework: Signals and Linear Systems, Numerical Methods, Data Structures and Algorithms, Database Systems, Discrete Mathematics, Object-Oriented Programming, Software Design Patterns, Computer Networks
+
+\section{SKILLS}
+\textbf{Machine learning:} PyTorch, scikit-learn, Hugging Face, Transformers, model fine-tuning, Whisper, pyannote, CatBoost, XGBoost, NumPy, SciPy, pandas\par
+\textbf{Language models:} Retrieval-augmented generation (RAG), LangChain, vector databases, OpenAI API, Ollama, Azure Speech\par
+\textbf{Programming languages:} Python, JavaScript, TypeScript, SQL, C++, Java, C\#\par
+\textbf{Software and infrastructure:} Node.js, Express, FastAPI, React, PostgreSQL, SQL Server, Kafka, Docker, Kubernetes, GitHub Actions, Linux, Git\par
+\textbf{Working with others:} Teamwork in groups of 2 to 4, system design, code review, technical writing
+
+\section{ACHIEVEMENTS AND WRITING}
+\begin{itemize}
+\item WiDS Global Datathon 2026: 169th of 1,754 teams (top 10\%), predicting how soon a wildfire will threaten an area.
+\item Codeforces Pupil, rating 1308, 20 rated contests.
+\item Wrote the Tour with GenAI blog series on retrieval, fine-tuning and AI agents: \lnk{blogging.pritombiswas.com}{blogging.pritombiswas.com}
+\end{itemize}
+\end{document}

@@ -1,37 +1,19 @@
-import { useState, useEffect, useMemo } from 'react';
+import { Fragment, useState, useEffect, useMemo } from 'react';
 import { GithubIcon } from './Icons';
 import projectsData from '../data/projects.json';
-import pawProtectorImg from '../assets/dashboard.png';
-import resourceBaseImg from '../assets/resource-base.png';
-import autoDriveImg from '../assets/drive-auto-downloader.png';
-import sqlWarehouseImg from '../assets/sql-warehouese.png';
-import graphGeneratorImg from '../assets/graph-generator.png';
-import igraphicsImg from '../assets/igraphics-project.png';
-import unityGameImg from '../assets/unity-game.png';
-import dockerInitImg from '../assets/docker-init.png'
-import articulateImg from '../assets/articulate-ai.png';
-import dlSprintImg from '../assets/dl-sprint.png';
-import rxSenseImg from '../assets/rxsense.png';
-import astroKriegImg from '../assets/astrokrieg.png';
-import fahrenheitImg from '../assets/fahrenheit.png';
 
-// Map project names to uploaded asset images (no entry = text placeholder)
-const imageMap = {
-  'Articulate AI': articulateImg,
-  'DL Sprint 4.0 — Bengali ASR + Diarization': dlSprintImg,
-  'RxSense': rxSenseImg,
-  'AstroKrieg': astroKriegImg,
-  'Fahrenheit': fahrenheitImg,
-  'PawPal': pawProtectorImg,
-  'Resource Base (Full Stack)': resourceBaseImg,
-  'Auto Drive Downloader': autoDriveImg,
-  'SQL Data Warehouse': sqlWarehouseImg,
-  'Post and Graph Generator': graphGeneratorImg,
-  'Java Project': igraphicsImg,
-  'Unity Game Dev': unityGameImg,
-  'Docker Init': dockerInitImg,
-  'Node.js Template': graphGeneratorImg,
-};
+// Covers live in assets/projects/<image>.webp; `image` in projects.json is the file name
+const covers = import.meta.glob('../assets/projects/*.webp', { eager: true, import: 'default' });
+
+const categoryOptions = [...new Set(projectsData.map((p) => p.category))];
+
+const STORY = [
+  ['problem', 'Problem'],
+  ['solution', 'Solution'],
+  ['thinking', 'Thinking'],
+  ['result', 'Result'],
+  ['team', 'Built with'],
+];
 
 // Itch.io icon component
 const ItchIcon = ({ className = "w-5 h-5" }) => (
@@ -45,7 +27,8 @@ const getRowAnimationConfig = (rowIndex) => {
   const baseDelay = 200;
   const stagger = 180;
   return {
-    delay: baseDelay + rowIndex * stagger,
+    // capped: rows past the 4th are off-screen, so don't make them wait their turn
+    delay: baseDelay + Math.min(rowIndex, 3) * stagger,
     easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
   };
 };
@@ -57,13 +40,7 @@ const ProjectRow = ({ project, rowIndex }) => {
   const [descOpen, setDescOpen] = useState(false); // mobile only; desktop always shows it
   const rowConfig = getRowAnimationConfig(rowIndex);
 
-  const repoLinks = useMemo(() => {
-    if (Array.isArray(project.repoLinks) && project.repoLinks.length) return project.repoLinks;
-    if (project.repoUrl) return [{ label: 'GitHub', url: project.repoUrl }];
-    return [];
-  }, [project.repoLinks, project.repoUrl]);
-
-  const imageSrc = imageMap[project.projectName] || project.image;
+  const imageSrc = covers[`../assets/projects/${project.image}.webp`];
 
   // Flat palette from the landing illustration; border is black via CSS
   const tagThemes = useMemo(
@@ -77,12 +54,9 @@ const ProjectRow = ({ project, rowIndex }) => {
     []
   );
 
-  // Per-box entrance timing: image → description → GitHub
-  const boxDelays = {
-    image: rowConfig.delay,
-    desc: rowConfig.delay + 160,
-    link: rowConfig.delay + 280,
-  };
+  // Per-box entrance timing: image → description → GitHub.
+  // Relative to the row becoming visible; the timer below already waits rowConfig.delay.
+  const boxDelays = { image: 0, desc: 160, link: 280 };
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -99,6 +73,7 @@ const ProjectRow = ({ project, rowIndex }) => {
         onMouseEnter={() => setHoveredBox(0)}
         onMouseLeave={() => setHoveredBox(null)}
         style={{
+          background: project.imageBg,
           opacity: isVisible ? 1 : 0,
           transform: isVisible ? 'translateX(0)' : 'translateX(-26px)',
           transition: `opacity 0.55s ${rowConfig.easing}, transform 0.55s ${rowConfig.easing}`,
@@ -112,7 +87,10 @@ const ProjectRow = ({ project, rowIndex }) => {
         {imageSrc && !imageError ? (
           <img
             src={imageSrc}
-            alt={project.projectName}
+            alt={`${project.projectName} preview`}
+            width="1280"
+            height="800"
+            loading={rowIndex < 2 ? 'eager' : 'lazy'}
             onError={() => setImageError(true)}
             className="project-box__img"
           />
@@ -153,10 +131,14 @@ const ProjectRow = ({ project, rowIndex }) => {
               ▾
             </button>
           </div>
-          <p
-            className={`project-box__text ${descOpen ? '' : 'hidden md:block'}`}
-            dangerouslySetInnerHTML={{ __html: project.description }}
-          />
+          <dl className={`project-box__text ${descOpen ? '' : 'hidden md:block'}`}>
+            {STORY.filter(([key]) => project[key]).map(([key, label]) => (
+              <div key={key}>
+                <dt>{label}</dt>
+                <dd>{project[key]}</dd>
+              </div>
+            ))}
+          </dl>
           <div className="project-box__tags">
             {project.tags.map((tag, i) => {
               const theme = tagThemes[i % tagThemes.length];
@@ -174,41 +156,43 @@ const ProjectRow = ({ project, rowIndex }) => {
         </div>
 
         {/* Link Box (20%) */}
-        <div
-          className={`project-box project-box--link ${hoveredBox === 2 ? 'glitter-active' : ''}`}
-          onMouseEnter={() => setHoveredBox(2)}
-          onMouseLeave={() => setHoveredBox(null)}
-          style={{
-            opacity: isVisible ? 1 : 0,
-            transform: isVisible ? 'translateY(0)' : 'translateY(24px)',
-            transition: `opacity 0.55s ${rowConfig.easing}, transform 0.55s ${rowConfig.easing}`,
-            transitionDelay: isVisible ? `${boxDelays.link}ms` : '0ms',
-          }}
-        >
-          <div className="glitter-border-container">
-            <div className={`glitter-point glitter-point-left ${hoveredBox === 2 ? 'active' : ''}`}></div>
-            <div className={`glitter-point glitter-point-right ${hoveredBox === 2 ? 'active' : ''}`}></div>
+        {project.links.length > 0 && (
+          <div
+            className={`project-box project-box--link ${hoveredBox === 2 ? 'glitter-active' : ''}`}
+            onMouseEnter={() => setHoveredBox(2)}
+            onMouseLeave={() => setHoveredBox(null)}
+            style={{
+              opacity: isVisible ? 1 : 0,
+              transform: isVisible ? 'translateY(0)' : 'translateY(24px)',
+              transition: `opacity 0.55s ${rowConfig.easing}, transform 0.55s ${rowConfig.easing}`,
+              transitionDelay: isVisible ? `${boxDelays.link}ms` : '0ms',
+            }}
+          >
+            <div className="glitter-border-container">
+              <div className={`glitter-point glitter-point-left ${hoveredBox === 2 ? 'active' : ''}`}></div>
+              <div className={`glitter-point glitter-point-right ${hoveredBox === 2 ? 'active' : ''}`}></div>
+            </div>
+            <div className="project-links">
+              {project.links.map((link, idx) => {
+                const isGitHub = link.url.includes('github.com');
+                const isItch = link.url.includes('itch.io');
+                return (
+                  <a
+                    key={`${link.url}-${idx}`}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-box__link-btn"
+                  >
+                    {isGitHub && <GithubIcon className="w-5 h-5" />}
+                    {isItch && <ItchIcon className="w-5 h-5" />}
+                    <span>{link.label}</span>
+                  </a>
+                );
+              })}
+            </div>
           </div>
-          <div className="project-links">
-            {repoLinks.map((link, idx) => {
-              const isGitHub = link.label.toLowerCase().includes('github');
-              const isItch = link.label.toLowerCase().includes('itch');
-              return (
-                <a
-                  key={`${link.url}-${idx}`}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="project-box__link-btn"
-                >
-                  {isGitHub && <GithubIcon className="w-5 h-5" />}
-                  {isItch && <ItchIcon className="w-5 h-5" />}
-                  <span>{link.label}</span>
-                </a>
-              );
-            })}
-          </div>
-        </div>
+        )}
       </div>
     </div>
   );
@@ -218,13 +202,9 @@ const Projects = () => {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [selectedCategories, setSelectedCategories] = useState([]);
 
-  const categoryOptions = useMemo(() => ['Development', 'AI', 'ML'], []);
-
   const filteredProjects = useMemo(() => {
     if (!selectedCategories.length) return projectsData;
-    return projectsData.filter((project) =>
-      project.categories && project.categories.some((cat) => selectedCategories.includes(cat))
-    );
+    return projectsData.filter((project) => selectedCategories.includes(project.category));
   }, [selectedCategories]);
 
   const toggleCategory = (category) => {
@@ -288,7 +268,12 @@ const Projects = () => {
 
         <div className="projects-list">
           {filteredProjects.map((project, index) => (
-            <ProjectRow key={project.projectName} project={project} rowIndex={index} />
+            <Fragment key={project.projectName}>
+              {project.category !== filteredProjects[index - 1]?.category && (
+                <h2 className="projects-section">{project.category}</h2>
+              )}
+              <ProjectRow project={project} rowIndex={index} />
+            </Fragment>
           ))}
         </div>
       </div>

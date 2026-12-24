@@ -1,163 +1,340 @@
 [
   {
-    "projectName": "Articulate AI",
-    "description": "A <strong>spoken-English coach for Bengali speakers</strong>. Speaking practice here is either a BDT 8–24k/month tutor or a Western app that can't hear Bangla-specific mistakes (/v/, /θ/, /æ/), so I built one that can. Azure gives phoneme-level pronunciation scores, a <strong>DeepFilterNet3 denoiser</strong> microservice cleans the audio first, and for free-speech IELTS turns I transcribe once and feed the transcript back in as the reference. The whole CEFR curriculum (8 chapters, 40 lessons, 7,640 words) was parsed out of the Oxford 3000 PDF, each word with IPA, Bangla meaning and TTS, and <strong>SM-2 spaced repetition</strong> decides when a word comes back based on how you actually said it. Realtime via Socket.io + Postgres LISTEN/NOTIFY, CI/CD to a DigitalOcean droplet.",
-    "tags": ["React 19", "Node.js", "PostgreSQL", "Azure Speech", "OpenAI", "FastAPI", "Socket.io", "Docker"],
-    "categories": ["Development", "AI"],
-    "repoLinks": [
-      { "label": "Live", "url": "https://articulate-ai-1.onrender.com/" },
-      { "label": "Demo video", "url": "https://www.youtube.com/watch?v=xjKcrAwuTLw" },
-      { "label": "GitHub", "url": "https://github.com/Pritom2357/articulate-ai" }
-    ]
+    "projectName": "kSight",
+    "category": "AI/ML research",
+    "image": "ksight",
+    "imageBg": "#cebde9",
+    "problem": "MRI scans are slow, and rushing them ruins the picture. The reason is hidden in signals that people never see.",
+    "solution": "A desktop app that rebuilds a brain image from real scanner signals. You can skip parts of the scan, add noise or clean it up, and watch what happens.",
+    "thinking": "Change one thing at a time and compare it with an untouched copy of the same scan. That shows what each shortcut costs.",
+    "result": "Averaging three scans raised clarity from 7.1 to 11.3. With only 25% of the data, starting from the centre scored 0.75 out of 1 for similarity. Starting from the top scored 0.10.",
+    "tags": ["Python", "NumPy", "PySide6", "Medical imaging", "Signal processing"],
+    "links": [{ "label": "GitHub", "url": "https://github.com/Pritom2357/log_synthesis_mri_kspace" }]
   },
   {
-    "projectName": "DL Sprint 4.0 — Bengali ASR + Diarization",
-    "description": "<strong>DL Sprint 4.0</strong> (BUET CSE Fest 2026, hosted on Kaggle): hour-long, noisy Bengali recordings in, who-said-what-when out. Our pipeline runs Demucs vocal separation → VAD → chunked <strong>Whisper Medium fine-tuned on Bengali</strong> → n-gram repetition cleanup + LLM correction for transcription, and a pyannote segmentation model fine-tuned on the competition data for diarization. Landed <strong>WER 0.38</strong> and <strong>DER 0.27</strong> on the private leaderboards, and we wrote it up as a paper (arXiv:2603.03158). Team of four with Epshita Jahan, Khandoker Md Tanjinul Islam and Tafsir Al Nafin.",
-    "tags": ["PyTorch", "Whisper", "pyannote", "Demucs", "Kaggle", "Speech"],
-    "categories": ["ML"],
-    "repoLinks": [
+    "projectName": "Who Said What, in Bengali",
+    "category": "AI/ML research",
+    "image": "bengali-speech",
+    "imageBg": "#f2c14d",
+    "problem": "Turning short, clean speech into text is easy today. An hour of noisy Bengali talk with several speakers is much harder.",
+    "solution": "A system that separates voices from background noise, writes down the speech, and marks who spoke when.",
+    "thinking": "Clean the sound first, cut it where people pause, then remove phrases the model repeats by mistake.",
+    "result": "10th of 107 teams for finding who spoke, 29th of 124 for the text (DL Sprint 4.0). We published it as my first paper.",
+    "team": "Epshita Jahan, Khandoker Md Tanjinul Islam, Tafsir Al Nafin",
+    "tags": ["PyTorch", "Whisper", "pyannote", "Demucs", "Speech"],
+    "links": [
       { "label": "Paper", "url": "https://arxiv.org/abs/2603.03158" },
       { "label": "GitHub", "url": "https://github.com/Short-Potatoes/Bengali-long-form-transcription-and-diarization" }
     ]
   },
   {
-    "projectName": "Valerix",
-    "description": "Hackathon backend for <strong>BUET CSE Fest 2026</strong>, built to survive its own failures. API gateway → order service → inventory service, each with its own Postgres, Kafka in between, deployed to a DigitalOcean box through GitHub Actions. The failure modes are there on purpose: a <strong>\"Gremlin\" middleware</strong> delays every Nth request, \"ghost\" failures commit and then drop the response, and idempotent reservations plus a status check mean retries never double-deduct stock. I wrote 35 of the 58 commits.",
-    "tags": ["Node.js", "PostgreSQL", "Kafka", "Docker Compose", "Kubernetes", "GitHub Actions", "Prometheus"],
-    "categories": ["Development"],
-    "repoLinks": [
-      { "label": "GitHub", "url": "https://github.com/Short-Potatoes/Valerix" }
+    "projectName": "Teaching a Transformer to Multiply",
+    "category": "AI/ML research",
+    "image": "transformer-multiply",
+    "imageBg": "#f2c14d",
+    "problem": "Early AI chatbots often got long multiplication wrong. Can a small model really learn it, or does it only guess?",
+    "solution": "I wrote a Transformer, the kind of model behind ChatGPT, from scratch and trained it only on multiplication.",
+    "thinking": "Give it one digit at a time and let it write the answer from right to left, the way we do on paper. Start with easy sums, then make them harder.",
+    "result": "It got 99.9% of 2,000 random 5-digit by 5-digit problems exactly right. Looking inside, parts of the model walk along the digits much like long multiplication.",
+    "tags": ["PyTorch", "Transformers", "Curriculum learning", "Attention maps"],
+    "links": [{ "label": "Hugging Face", "url": "https://huggingface.co/spaces/pritombiswas9999/Multiplicaton-by-Transformer" }]
+  },
+  {
+    "projectName": "Catching Made-Up Answers in Bengali",
+    "category": "AI/ML research",
+    "image": "bengali-hallucination",
+    "imageBg": "#cebde9",
+    "problem": "AI chatbots sometimes invent an answer and say it with full confidence. In Bengali, few tools can catch it.",
+    "solution": "A model that reads a question and an AI's answer, then says if the answer is true or invented.",
+    "thinking": "To spot a fake, it has to see many kinds of fakes. I trained it on true answers next to wrong names, invented facts and questions that have no answer.",
+    "result": "77th of 222 teams in a national Bengali AI contest. The model and its 95,280 training examples are free to use.",
+    "tags": ["BanglaBERT", "PyTorch", "FAISS", "NLP", "Kaggle"],
+    "links": [
+      { "label": "Model", "url": "https://huggingface.co/pritombiswas9999/banglabert-large-hallu" },
+      { "label": "Data", "url": "https://huggingface.co/datasets/pritombiswas9999/bengali-hallu-train-pairs" }
+    ]
+  },
+  {
+    "projectName": "Insurance Charge Predictor",
+    "category": "AI/ML research",
+    "image": "insurance",
+    "imageBg": "#f5efdd",
+    "problem": "Two people of the same age can pay very different insurance charges. What drives the price, and how closely can we guess it?",
+    "solution": "A small web app. Enter six facts about a person and it estimates their yearly charge.",
+    "thinking": "Ask two models instead of one, and let a third learn how much to trust each. Test only on people the models never saw.",
+    "result": "The typical miss is $2,397, which is 43% smaller than a simple straight-line model.",
+    "tags": ["scikit-learn", "Stacking", "Gradio", "pandas"],
+    "links": [
+      { "label": "Try it", "url": "https://huggingface.co/spaces/pritombiswas9999/insurance_charge_predictor" },
+      { "label": "GitHub", "url": "https://github.com/Pritom2357/insurance_charge_predictor" }
+    ]
+  },
+  {
+    "projectName": "Who Vanished from the Spaceship Titanic?",
+    "category": "AI/ML research",
+    "image": "spaceship-titanic",
+    "imageBg": "#2c4b79",
+    "problem": "In this Kaggle story, half of a ship's 13,000 passengers vanish. The records survive with gaps. Who is missing?",
+    "solution": "A program that studies 8,693 known passengers, finds what the vanished ones share, and predicts the rest.",
+    "thinking": "Look for patterns first, fill gaps with common sense, build better clues, and only then compare eight methods.",
+    "result": "About 4 out of 5 right: 80.4% on average when tested five ways. The best methods were close, so better clues matter more than a fancier model.",
+    "tags": ["CatBoost", "XGBoost", "scikit-learn", "pandas", "Kaggle"],
+    "links": [{ "label": "GitHub", "url": "https://github.com/Pritom2357/kaggle-and-ML" }]
+  },
+  {
+    "projectName": "Articulate AI",
+    "category": "AI apps",
+    "image": "articulate-ai",
+    "imageBg": "#f2c14d",
+    "problem": "A private English tutor in Bangladesh costs BDT 8,000 to 24,000 a month, and popular apps miss mistakes Bengali speakers make, like \"bery\" for \"very\".",
+    "solution": "A speaking coach that listens to every sound you make, shows which ones were off, and explains the fix in Bangla.",
+    "thinking": "Remove background noise before scoring, so it judges your speech and not your room. Words you say badly come back sooner.",
+    "result": "A working app with 40 lessons and 7,640 words, made for the CUET AI Hackathon 2026 by a team of four.",
+    "tags": ["React", "Node.js", "FastAPI", "PostgreSQL", "Azure Speech", "OpenAI"],
+    "links": [
+      { "label": "Demo video", "url": "https://www.youtube.com/watch?v=xjKcrAwuTLw" },
+      { "label": "GitHub", "url": "https://github.com/Pritom2357/articulate-ai" }
     ]
   },
   {
     "projectName": "RxSense",
-    "description": "A <strong>health app</strong> that reads your prescriptions and lab reports and actually explains them. Prescription OCR, lab values checked against reference ranges, <strong>drug-interaction and symptom agents</strong>, and RAG over MedlinePlus + medical textbooks so answers come with sources. Family profiles and a doctor dashboard on top. Team project; I landed 21 merged PRs (about half the commits): the backend, the Python server, the prescription reader, the report analyzer, LLM utils and the Render deploy.",
-    "tags": ["Node.js", "PostgreSQL", "LangChain", "OpenAI", "RAG", "Python"],
-    "categories": ["Development", "AI"],
-    "repoLinks": [
-      { "label": "GitHub", "url": "https://github.com/summertimesadness555349/RxSense" }
-    ]
-  },
-  {
-    "projectName": "Fahrenheit",
-    "description": "A survival space shooter where <strong>temperature is the resource</strong>. Freeze and you can generate snowballs that lock enemies in place; overheat and you throw plasma balls that wipe out whole groups. Or give up free movement entirely with the <strong>orbit mechanic</strong> — lock yourself around a star and drag enemies into it with gravity pulls. The war is already lost; you're just surviving it, phase by phase. Built in Unity 6 with <strong>team Expedition 23</strong>, the same crew as AstroKrieg.",
-    "tags": ["Unity 6", "C#", "Game Jam", "2D"],
-    "categories": ["Development"],
-    "repoLinks": [
-      { "label": "GitHub", "url": "https://github.com/naPHYSICbal31/Fahrenheit" }
-    ]
-  },
-  {
-    "projectName": "AstroKrieg",
-    "description": "A momentum-based <strong>2D space shooter</strong> made for the IUT 12th ICT Fest 2026 GameJam in Unity 6. Ricochet off balls, reflect enemy fire back at them, three levels and a boss. Built in a few days with my teammates as <strong>team Expedition 23</strong>.",
-    "tags": ["Unity 6", "C#", "Game Jam", "2D"],
-    "categories": ["Development"],
-    "repoLinks": [
-      { "label": "itch.io", "url": "https://naphysicbal.itch.io/astrokrieg" },
-      { "label": "GitHub", "url": "https://github.com/Utshav-saha/Astrokrieg" }
-    ]
+    "category": "AI apps",
+    "image": "rxsense",
+    "imageBg": "#cebde9",
+    "problem": "Prescriptions and lab reports are written for doctors. Patients take them home and don't understand them.",
+    "solution": "An app that reads a photo of your prescription or report and explains it in simple words. It also checks if your medicines clash.",
+    "thinking": "Health answers must be checkable, so the app looks things up in medical sources and shows where each answer came from.",
+    "result": "A working team project. I merged 20 pull requests: the server, the prescription reader and the report analyser.",
+    "tags": ["Node.js", "Python", "PostgreSQL", "LangChain", "RAG"],
+    "links": [{ "label": "GitHub", "url": "https://github.com/summertimesadness555349/RxSense" }]
   },
   {
     "projectName": "PawPal",
-    "description": "A comprehensive <strong>animal welfare platform</strong> designed to bridge the gap between pet adoption and community care. The system allows users to report stray animals, browse adoption listings, and manage veterinary records through a secure interface. I focused heavily on the <span className=\"text-cyan-400\">System design and AI orchestration</span> to ensure accessibility for non-technical users while maintaining a robust backend for data integrity. It solves the problem of fragmented pet care information by centralizing it into one responsive application. Built with <strong>Khandoker Md Tanjinul Islam</strong>, <strong>Epshita Jahan</strong>, and <strong>Rubaiyat Zaman Raisa</strong>.",
-    "tags": ["React", "Node.js", "PostGreSQL", "Vector Database", "AI-RAG", "Tailwind CSS"],
-    "categories": ["Development", "AI", "ML"],
-    "image": "/images/projects/paw-protector.png",
-    "repoLinks": [
+    "category": "AI apps",
+    "image": "pawpal",
+    "imageBg": "#f2c14d",
+    "problem": "When a cat stops eating at midnight, a web search gives advice that knows nothing about your cat.",
+    "solution": "An app that keeps your pet's whole history and uses it to answer questions in Bangla, check skin photos and remind you about vaccines.",
+    "thinking": "Good answers need the right facts. Before replying, the assistant reads your pet's records and a trusted care guide.",
+    "result": "A working app, with the first version ready in about two weeks.",
+    "team": "Khandoker Md Tanjinul Islam, Epshita Jahan, Rubaiyat Zaman Raisa",
+    "tags": ["React", "Node.js", "PostgreSQL", "RAG", "Image classification"],
+    "links": [
+      { "label": "Demo video", "url": "https://www.youtube.com/watch?v=NIW0YMCwIME" },
       { "label": "GitHub", "url": "https://github.com/Pritom2357/Paw-Protector" }
     ]
   },
   {
-    "projectName": "Auto Drive Downloader",
-    "description": "A browser extension designed to <strong>automate the workflow</strong> of downloading files and staying updated with continuous drive files upload from Google Drive. It detects Drive URLs and downloads the new files in the drive which are not in the local machine, streamlining the experience for power users. I utilized <span className=\"text-yellow-400\">JavaScript DOM manipulation</span> to interact with page elements dynamically. This project highlights my ability to build utility tools that solve specific, repetitive user frustrations.",
-    "tags": ["JavaScript", "Chrome Extension API", "DOM Manipulation", "HTML/CSS"],
-    "categories": ["Development"],
-    "image": "/images/projects/drive-downloader.png",
-    "repoLinks": [
-      { "label": "GitHub", "url": "https://github.com/Pritom2357/Automatic-Google-Drive-Downloader-Extension" }
+    "projectName": "AI Image Editor",
+    "category": "AI apps",
+    "image": "image-editor",
+    "imageBg": "#cebde9",
+    "problem": "AI can edit photos well, but every AI service works in its own way, with its own keys, formats and waiting times.",
+    "solution": "One server that takes a simple request, such as \"remove the background\" or \"draw this\", and handles the rest.",
+    "thinking": "Use my own free background remover first and pay for a service only if mine fails. Check pictures and prompts for unsafe content before drawing.",
+    "result": "Seven editing jobs behind one server. The background remover is live and takes about 5 seconds per photo.",
+    "tags": ["Node.js", "Python", "FastAPI", "U2-Net", "Hugging Face"],
+    "links": [
+      { "label": "Background remover", "url": "https://huggingface.co/spaces/pritombiswas9999/rembg-server" },
+      { "label": "GitHub", "url": "https://github.com/Pritom2357/Image-Editor-Server" }
     ]
   },
   {
-    "projectName": "Resource Base (Full Stack)",
-    "description": "A centralized <strong>academic repository</strong> built to help students share and access study materials efficiently. This project tackles the issue of scattered educational resources by providing a structured platform with <span className=\"text-purple-400\">role-based authentication</span> for admins and students. I architected the application as a decoupled Monorepo, separating the <strong>Frontend</strong> and <strong>Backend</strong> to ensure independent scalability and cleaner code maintenance. The system supports file uploads, category filtering, and real-time updates.",
-    "tags": ["MERN Stack", "JWT Auth", "Multer", "React Router", "REST API", "PostGreSQL"],
-    "categories": ["Development"],
-    "image": "/images/projects/resource-base.png",
-    "repoLinks": [
-      { "label": "Frontend", "url": "https://github.com/Pritom2357/Resource-Base-Frontend" },
-      { "label": "Backend", "url": "https://github.com/Pritom2357/Resource-Base-Backend" }
+    "projectName": "Game Background Repainter",
+    "category": "AI apps",
+    "image": "game-repainter",
+    "imageBg": "#cebde9",
+    "problem": "Games need the same map in many looks, such as lava or ice. AI can paint them, but it also moves the ground, so characters no longer fit.",
+    "solution": "A tool that gives the AI the map and a colour guide of what may change, then asks for a new theme.",
+    "thinking": "Show the rules instead of only describing them. A picture that marks the ground is clearer than \"keep the islands the same\".",
+    "result": "One screen covers the whole job, from describing a theme to saving the picture in the project.",
+    "tags": ["React", "TypeScript", "Node.js", "Gemini", "GPT Image"],
+    "links": [{ "label": "GitHub", "url": "https://github.com/Pritom2357/backgroud-image-manipulator" }]
+  },
+  {
+    "projectName": "AI Post Generator",
+    "category": "AI apps",
+    "image": "post-generator",
+    "imageBg": "#e1662e",
+    "problem": "After writing an article you still have to announce it, and X, LinkedIn and Instagram each want a different style.",
+    "solution": "Paste the link. The app reads the article and writes a post made for the platform you choose.",
+    "thinking": "First drafts are rarely good. A second AI from another company criticises the draft, and the first one rewrites it.",
+    "result": "One link becomes four posts, each for its own audience. I built it for my own blog.",
+    "tags": ["React", "Node.js", "Gemini", "Grok", "Cheerio"],
+    "links": [
+      { "label": "Website", "url": "https://github.com/Pritom2357/Post-Generator-Frontend" },
+      { "label": "Server", "url": "https://github.com/Pritom2357/PG-Backend" }
     ]
   },
   {
-    "projectName": "SQL Data Warehouse",
-    "description": "A deep dive into <strong>Data Engineering</strong> concepts, focusing on constructing a Medallion-schema data warehouse. This project involves complex <span className=\"text-blue-400\">ETL processes</span> to transform raw transactional data into analytical formats suitable for business intelligence. I implemented stored procedures and triggers to automate data integrity checks. It demonstrates my proficiency in handling large datasets and optimizing database architecture for read-heavy operations.",
-    "tags": ["SQL Server", "ETL", "Data Warehousing", "Stored Procedures", "Database Design"],
-    "categories": ["Development"],
-    "image": "/images/projects/sql-warehouse.png",
-    "repoLinks": [
-      { "label": "GitHub", "url": "https://github.com/Pritom2357/SQL-DataWarehouse-and-More" }
+    "projectName": "Valerix",
+    "category": "Software",
+    "image": "valerix",
+    "imageBg": "#2c4b79",
+    "problem": "In an online shop, one slow or crashed part can sell the same item twice or lose an order.",
+    "solution": "A shop backend split into small services that keep the stock right even when one of them fails.",
+    "thinking": "Break it on purpose. We added delays and lost replies, then made every retry check first whether the item was already reserved.",
+    "result": "A hackathon project for BUET CSE Fest 2026 that tests and deploys itself. I wrote 35 of the 58 commits.",
+    "team": "Epshita Jahan, Khandoker Md Tanjinul Islam",
+    "tags": ["Node.js", "PostgreSQL", "Kafka", "Docker", "Prometheus"],
+    "links": [{ "label": "GitHub", "url": "https://github.com/Short-Potatoes/Valerix" }]
+  },
+  {
+    "projectName": "Frostbite Warehouse",
+    "category": "Software",
+    "image": "frostbite",
+    "imageBg": "#f5efdd",
+    "problem": "Milk, frozen meat and vaccines spoil if they get warm. A delivery plan can look fine on paper and still fail.",
+    "solution": "A server that checks a whole day of deliveries: is every stop cold enough, and does every order fit?",
+    "thinking": "Let the database itself refuse bad data, so no part of the program can save an impossible route.",
+    "result": "It says yes or no, and explains why not. 60 automated tests pass.",
+    "team": "Epshita Jahan, Khandoker Md Tanjinul Islam",
+    "tags": ["Node.js", "PostgreSQL", "Docker", "GitHub Actions"],
+    "links": [{ "label": "GitHub", "url": "https://github.com/Pritom2357/testing_devops" }]
+  },
+  {
+    "projectName": "Sales Data Warehouse",
+    "category": "Software",
+    "image": "data-warehouse",
+    "imageBg": "#f2c14d",
+    "problem": "A bike shop's two systems disagree about customers, countries and prices, so you can't trust any total.",
+    "solution": "Load the raw files, clean them, then join them into one set of tables ready for questions.",
+    "thinking": "Never edit the raw copy. If a cleaning rule is wrong, fix the rule and run it again.",
+    "result": "60,000 sales rows became clear answers: bikes bring in 96% of the money, and 9% of customers make 37% of sales.",
+    "tags": ["SQL Server", "ETL", "Star schema", "Data cleaning"],
+    "links": [{ "label": "GitHub", "url": "https://github.com/Pritom2357/SQL-DataWarehouse-and-More" }]
+  },
+  {
+    "projectName": "Resource Base",
+    "category": "Software",
+    "image": "resource-base",
+    "imageBg": "#cebde9",
+    "problem": "A beginner finds thousands of free lessons and no way to tell which are good. The best advice gets lost in chat groups.",
+    "solution": "A website where students share links that helped them, vote on them and save them for later.",
+    "thinking": "Sharing should take seconds. Paste a link and the site fills in the title and picture, and warns you if it was already shared.",
+    "result": "A complete app with accounts, votes, comments, badges and live notifications.",
+    "tags": ["React", "Node.js", "Express", "PostgreSQL", "JWT"],
+    "links": [
+      { "label": "Website", "url": "https://github.com/Pritom2357/Resource-Base-Frontend" },
+      { "label": "Server", "url": "https://github.com/Pritom2357/Resource-Base-Backend" }
     ]
+  },
+  {
+    "projectName": "Drive Auto Downloader",
+    "category": "Software",
+    "image": "drive-downloader",
+    "imageBg": "#e1662e",
+    "problem": "My university shares lectures in many Google Drive folders. Every day I had to open each one and look for new files.",
+    "solution": "A Chrome extension that compares Drive with my computer and downloads only what is missing.",
+    "thinking": "Compare first, download second. It can only read Drive, so it can never change or delete anything there.",
+    "result": "A daily round of five folders is now one click.",
+    "tags": ["React", "TypeScript", "Chrome extension", "Node.js", "Python"],
+    "links": [{ "label": "GitHub", "url": "https://github.com/Pritom2357/Automatic-Google-Drive-Downloader-Extension" }]
+  },
+  {
+    "projectName": "Node.js Login Template",
+    "category": "Software",
+    "image": "node-login",
+    "imageBg": "#f2c14d",
+    "problem": "Almost every app starts with the same work: sign-up, login, email checks and password resets. It is slow to build and easy to get wrong.",
+    "solution": "I built it once, as a template I can copy into any new app.",
+    "thinking": "Assume someone will try to guess passwords. Accounts lock after too many tries, and you can only change your own.",
+    "result": "16 ready endpoints, with 36 automated tests passing.",
+    "tags": ["Node.js", "Express", "PostgreSQL", "OAuth", "Socket.io"],
+    "links": [{ "label": "GitHub", "url": "https://github.com/Pritom2357/Basic-NodeJS-Template" }]
   },
   {
     "projectName": "Visiting SQL",
-    "description": "A robust <strong>database management practice</strong> designed to handle visitor logs and entry tracking for organizations. The project utilizes advanced SQL queries to generate reports on visitor traffic, peak hours, and security alerts. I focused on normalizing the database to <span className=\"text-green-400\">3NF</span> to reduce redundancy and improve query performance. It serves as a practical implementation of relational database theory in a real-world scenario.",
-    "tags": ["SQL", "Database Normalization", "Relational Algebra", "Backend Logic"],
-    "categories": ["Development"],
-    "image": "/images/projects/visiting-sql.png",
-    "repoLinks": [
-      { "label": "GitHub", "url": "https://github.com/Pritom2357/Visiting-SQL" }
+    "category": "Software",
+    "image": "visiting-sql",
+    "imageBg": "#cebde9",
+    "problem": "SQL lessons are easy to watch and easy to forget. A week later you can't write the query.",
+    "solution": "186 short scripts. Most ask one question in plain English and answer it.",
+    "thinking": "Use a tiny made-up shop with ten orders, so you can work out the answer yourself and notice when a query is wrong.",
+    "result": "A path from the first query to making slow ones fast.",
+    "tags": ["SQL Server", "Window functions", "Indexing", "Query tuning"],
+    "links": [{ "label": "GitHub", "url": "https://github.com/Pritom2357/Visiting-SQL" }]
+  },
+  {
+    "projectName": "Learning Docker",
+    "category": "Software",
+    "image": "learning-docker",
+    "imageBg": "#cebde9",
+    "problem": "An app that works on one computer often breaks on another, because some version or setting is different.",
+    "solution": "Four small examples, from packing one website into a box to running several copies side by side.",
+    "thinking": "One new idea per step. Build in one box and ship another, so the final one stays small.",
+    "result": "One command starts a website, a server and a database together.",
+    "tags": ["Docker", "Docker Compose", "Kubernetes", "PostgreSQL"],
+    "links": [{ "label": "GitHub", "url": "https://github.com/Pritom2357/Initialize-Docker" }]
+  },
+  {
+    "projectName": "EZ Shop",
+    "category": "Software",
+    "image": "ez-shop",
+    "imageBg": "#f2c14d",
+    "problem": "When many people shop at the same moment, two of them can buy the last item.",
+    "solution": "A desktop shop where many customers connect to one server at once.",
+    "thinking": "The server serves each customer separately, but lets only one of them change an item's stock at a time.",
+    "result": "A working online shop, built in our first year to learn how computers talk to each other.",
+    "team": "Khandoker Md Tanjinul Islam",
+    "tags": ["Java", "JavaFX", "Sockets", "Threads"],
+    "links": []
+  },
+  {
+    "projectName": "Soul",
+    "category": "Games",
+    "image": "soul",
+    "imageBg": "#cebde9",
+    "problem": "A game jam gives you four days to make a complete game. The idea must be small enough to finish and still fun.",
+    "solution": "A 2D action game where you are already dead, so you can't die again. Enemies take your levels instead.",
+    "thinking": "One rule replaces the health bar: your level is your life, your score and your progress.",
+    "result": "A finished game with five enemy groups, a boss and an ending. You can play it on itch.io.",
+    "team": "Ragib Shahrier Bin Kabir, Mohammad Ashfaqul Hasan",
+    "tags": ["Unity", "C#", "2D", "Game jam"],
+    "links": [
+      { "label": "Play on itch.io", "url": "https://ragibshahrier.itch.io/soul" },
+      { "label": "GitHub", "url": "https://github.com/Pritom2357/unity-game" }
     ]
   },
   {
-    "projectName": "Post and Graph Generator",
-    "description": "An interactive frontend application that leverages <strong>AI concepts</strong> to help users generate social media content instantly. Also, generates graphs from any written content using mermaid graph format. The interface is built to be minimal yet powerful, allowing users to input prompts and receive formatted posts in real-time. I focused on state management to handle API states (loading, success, error) gracefully, ensuring a <span className=\"text-pink-400\">smooth user experience</span>. This project represents my step into integrating AI services into modern web UIs.",
-    "tags": ["React", "API Integration", "CSS3", "State Management", "AI Integration"],
-    "categories": ["Development", "AI"],
-    "image": "/images/projects/post-generator.png",
-    "repoLinks": [
-      { "label": "Frontend", "url": "https://github.com/Pritom2357/Post-Generator-Frontend" },
-      { "label": "Backend", "url": "https://github.com/Pritom2357/PG-Backend" }
+    "projectName": "Fahrenheit",
+    "category": "Games",
+    "image": "fahrenheit",
+    "imageBg": "#e1662e",
+    "problem": "Many space shooters feel the same: aim, fire, repeat. How do you make one that feels different?",
+    "solution": "A survival game where your temperature is your weapon. Cold gives you snowballs that freeze enemies, heat gives you plasma.",
+    "thinking": "Every power has a price. You can also lock yourself around a star and drag enemies into it, but then you can't move freely.",
+    "result": "A playable game made in Unity 6 by team Expedition 23.",
+    "team": "Nafis Iqbal, Md Tahmidul Islam, Utshav Saha",
+    "tags": ["Unity 6", "C#", "2D", "Game jam"],
+    "links": [{ "label": "GitHub", "url": "https://github.com/naPHYSICbal31/Fahrenheit" }]
+  },
+  {
+    "projectName": "AstroKrieg",
+    "category": "Games",
+    "image": "astrokrieg",
+    "imageBg": "#6f4fb5",
+    "problem": "The IUT ICT Fest 2026 game jam gave us a few days to make a game that feels fast.",
+    "solution": "A space shooter where you kick off enemies to move and send their own shots back at them.",
+    "thinking": "We took the theme, \"kick-off\", literally. You get your speed by bouncing off things, and you need that speed to reach the exit.",
+    "result": "Three levels and a boss, free to play on itch.io.",
+    "team": "Nafis Iqbal, Md Tahmidul Islam, Utshav Saha",
+    "tags": ["Unity 6", "C#", "2D", "Game jam"],
+    "links": [
+      { "label": "Play on itch.io", "url": "https://naphysicbal.itch.io/astrokrieg" },
+      { "label": "GitHub", "url": "https://github.com/Utshav-saha/Astrokrieg" }
     ]
   },
   {
-    "projectName": "Java Project",
-    "description": "A classic <strong>Online shop</strong> built using Java and the JavaFX library, demonstrating core computer networking principles in level 1 term 2. I along with my teammate Khandoker Md Tanjinul Islam, developed a online store to see how things actually work for the online super shops. There we faced race conditions, deadlock and stuffs and gracefully handled each problem with networking",
-    "tags": ["C++", "iGraphics", "JAVAFX", "CSS", "Socket"],
-    "categories": ["Development"],
-    "image": "/images/projects/igraphics.png",
-    "repoLinks": [
-      { "label": "GitHub", "url": "https://github.com/Pritom2357/iGraphics-Project" }
-    ]
-  },
-  {
-    "projectName": "Unity Game Dev",
-    "description": "An immersive game development project utilizing the <strong>Unity Engine</strong> and C# scripting. We designed the gameplay mechanics, including player movement, enemy AI behavior, and level progression systems. The project explores the complexity of <span className=\"text-indigo-400\">Object-Oriented Programming</span> applied to real-time rendering and state management. It showcases my ability to merge creativity with complex logic to build interactive software. Built for the game <strong>Soul</strong> alongside <strong>Ragib Shahrier Bin Kabir</strong> and <strong>Mohammad Ashfaqul Hasan</strong>.",
-    "tags": ["Unity", "C#", "Game Physics", "OOP", "Level Design"],
-    "categories": ["Development"],
-    "image": "/images/projects/unity-game.png",
-    "repoLinks": [
-      { "label": "GitHub", "url": "https://github.com/Pritom2357/unity-game" },
-      { "label": "Itch.io", "url": "https://ragibshahrier.itch.io/soul" }
-    ]
-  },
-  {
-    "projectName": "Docker Init",
-    "description": "A DevOps utility focused on <strong>automating containerization</strong> setups for development environments. This repository contains scripts and configurations to instantly spin up Docker containers for various tech stacks, reducing environment inconsistencies. I implemented <span className=\"text-blue-500\">Docker Compose</span> orchestrations to handle multi-container applications seamlessly. It reflects my focus on developer productivity and infrastructure as code.",
-    "tags": ["Docker", "Bash Scripting", "DevOps", "CI/CD", "Containerization"],
-    "categories": ["Development"],
-    "image": "../assets/docker-init.png",
-    "repoLinks": [
-      { "label": "GitHub", "url": "https://github.com/Pritom2357/Initialize-Docker" }
-    ]
-  },
-  {
-    "projectName": "Node.js Template",
-    "description": "A highly reusable <strong>starter boilerplate</strong> for building scalable backend systems with Node.js. It comes pre-configured with essential security middleware, error handling structures, and API routing best practices. I created this to <span className=\"text-emerald-400\">speed up development</span> cycles for future projects, ensuring a consistent and clean architecture from day one. It demonstrates my proactive approach to software design patterns.",
-    "tags": ["Node.js", "Express", "Software Architecture", "Boilerplate", "API Design"],
-    "categories": ["Development"],
-    "image": "/images/projects/node-template.png",
-    "repoLinks": [
-      { "label": "GitHub", "url": "https://github.com/Pritom2357/Basic-NodeJS-Template" }
-    ]
+    "projectName": "Space Shooter",
+    "category": "Games",
+    "image": "space-shooter",
+    "imageBg": "#2c4b79",
+    "problem": "Our first programming course gave us a library that only draws shapes. Enemies, hits, levels and sound were up to us.",
+    "solution": "A full space game written from zero in C++, with no game engine.",
+    "thinking": "Comparing every bullet with every enemy is slow. I split the screen into squares and only compare things that are close.",
+    "result": "About 2,500 lines with four kinds of enemies, five power-ups and saved high scores.",
+    "tags": ["C++", "iGraphics", "Collision detection"],
+    "links": [{ "label": "GitHub", "url": "https://github.com/Pritom2357/iGraphics-Project" }]
   }
 ]

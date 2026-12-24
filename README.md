@@ -1,17 +1,42 @@
-# React + Vite
+# My portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**[pritombiswas.com](https://www.pritombiswas.com)**
 
-Currently, two official plugins are available:
+![Home page](docs/home.jpg)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## The problem
 
-## React Compiler
+A list of technologies says little about a person. Most visitors aren't programmers, they give a page less than a minute, and they want to know one thing: what did this person actually do?
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## The solution
 
-## Expanding the ESLint configuration
+A small website that answers it in plain words. The first screen says who I am, where I'm heading (from software engineering into AI/ML research) and what I have to show for it. The projects page tells every project the same way:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-"# portfolio-2" 
+1. **Problem:** what was wrong
+2. **Solution:** what I built
+3. **Thinking:** why I built it that way
+4. **Result:** what came out, with numbers where I have them
+
+![Projects page](docs/projects.jpg)
+
+## The thinking behind it
+
+- **Research first.** Projects are grouped, and AI/ML research comes before apps, software and games.
+- **Show, then tell.** Every project has a picture, and no picture is cut to fit.
+- **Don't make people wait.** Rows below the fold used to queue up for their entrance animation. Now all 25 projects are ready in under two seconds.
+- **One place to edit.** All project text lives in [`src/data/projects.json`](src/data/projects.json). Adding a project means one entry there and one picture in `src/assets/projects/`.
+
+## Run it
+
+```bash
+git clone https://github.com/Pritom2357/portfolio-2.git
+cd portfolio-2
+npm install
+npm run dev
+```
+
+Built with React, Vite and Tailwind CSS. The contact form uses EmailJS, and [these steps](EMAILJS_SETUP_INSTRUCTIONS.md) explain how to connect your own account.
+
+## My CV
+
+The CV is written in LaTeX: [`cv/Pritom_Biswas_CV.tex`](cv/Pritom_Biswas_CV.tex). The finished PDF is [here](public/Pritom_Biswas_CV.pdf).

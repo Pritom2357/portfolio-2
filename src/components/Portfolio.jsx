@@ -5,7 +5,6 @@ import {
   UserIcon,
   BriefcaseIcon,
   AcademicIcon,
-  QuoteIcon,
   MailIcon,
   GithubIcon,
   LinkedInIcon,
@@ -18,7 +17,7 @@ import {
 } from './Icons';
 import { FaUnity, FaFileAlt } from 'react-icons/fa';
 import { DiPostgresql } from 'react-icons/di';
-import { SiLangchain, SiMongodb, SiN8N, SiNeo4J } from 'react-icons/si';
+import { SiArxiv, SiDocker, SiHuggingface, SiLangchain, SiMongodb, SiN8N, SiNeo4J, SiNumpy, SiPandas, SiPytorch, SiScikitlearn } from 'react-icons/si';
 import byeHand from '../assets/bye.png';
 import brainIcon from '../assets/brain.png';
 import me from '../assets/me-landing.png';
@@ -131,106 +130,119 @@ const Portfolio = () => {
         return (
           <div key="student" className="whatido-stage-content">
             <span className="block text-mustard text-[clamp(0.65rem,1.4vw,0.9rem)] font-bold uppercase tracking-[0.12em]">Student</span>
-            <span className="block text-paper text-[clamp(0.95rem,2.6vw,1.4rem)] font-display">Level 2, term 1</span>
+            <span className="block text-paper text-[clamp(0.95rem,2.6vw,1.4rem)] font-display">CSE at BUET, Dhaka</span>
           </div>
         );
       case 'developer':
         return (
           <div key="developer" className="whatido-stage-content">
             <span className="block text-mustard text-[clamp(0.65rem,1.4vw,0.9rem)] font-bold uppercase tracking-[0.12em]">Software Developer</span>
-            <span className="block text-paper text-[clamp(0.95rem,2.6vw,1.4rem)] font-display">part-time work at Free Pixel Games LTD.</span>
+            <span className="block text-paper text-[clamp(0.95rem,2.6vw,1.4rem)] font-display">Free Pixel Games Ltd., since January 2025</span>
           </div>
         );
       case 'ml':
         return (
           <div key="ml" className="whatido-stage-content">
-            <span className="block text-mustard text-[clamp(0.65rem,1.4vw,0.9rem)] font-bold uppercase tracking-[0.12em]">ML Enthusiast</span>
-            <span className="block text-paper text-[clamp(0.95rem,2.6vw,1.4rem)] font-display">Currently learning regression and stuffs.</span>
+            <span className="block text-mustard text-[clamp(0.65rem,1.4vw,0.9rem)] font-bold uppercase tracking-[0.12em]">AI/ML Researcher</span>
+            <span className="block text-paper text-[clamp(0.95rem,2.6vw,1.4rem)] font-display">Speech, MRI scans and language models.</span>
           </div>
         );
       default:
         return (
           <div key="static" className="whatido-stage-content">
-            <span className="block text-mustard text-[clamp(0.6rem,1.2vw,0.75rem)] font-bold uppercase tracking-[0.15em]">Student &</span>
-            <span className="block text-paper text-[clamp(1rem,3vw,1.75rem)] font-display">Software</span>
-            <span className="block text-paper text-[clamp(0.875rem,2vw,1.25rem)]">Developer</span>
-            <span className="block text-lavender text-[clamp(0.7rem,1.5vw,0.875rem)] font-semibold mt-2">+ ML Enthusiast</span>
+            <span className="block text-mustard text-[clamp(0.6rem,1.2vw,0.75rem)] font-bold uppercase tracking-[0.15em]">Software engineer</span>
+            <span className="block text-lavender text-[clamp(0.875rem,2vw,1.25rem)] leading-none my-1" aria-label="becoming">↓</span>
+            <span className="block text-paper text-[clamp(1rem,3vw,1.75rem)] font-display">AI/ML</span>
+            <span className="block text-paper text-[clamp(0.875rem,2vw,1.25rem)]">Researcher</span>
           </div>
         );
     }
   };
 
   const techGrid = [
-    { icon: <PythonIcon />, name: 'Python', level: 82, color: 'hover:bg-mustard' },
-    { icon: <ViteIcon />, name: 'JavaScript', level: 78, color: 'hover:bg-lavender' },
-    { icon: <ReactIcon />, name: 'React', level: 75, color: 'hover:bg-orange hover:text-paper' },
-    { icon: <NodeIcon />, name: 'Node.js', level: 70, color: 'hover:bg-navy hover:text-paper' },
-    { icon: <TailwindIcon />, name: 'Tailwind CSS', level: 77, color: 'hover:bg-lavender' },
-    { icon: <GitIcon />, name: 'Git', level: 74, color: 'hover:bg-orange hover:text-paper' },
-    { icon: <SiMongodb />, name: 'MongoDB', level: 68, color: 'hover:bg-mustard' },
-    { icon: <DiPostgresql />, name: 'PostgreSQL', level: 65, color: 'hover:bg-navy hover:text-paper' },
+    { icon: <PythonIcon />, name: 'Python', color: 'hover:bg-mustard' },
+    { icon: <SiPytorch />, name: 'PyTorch', color: 'hover:bg-orange hover:text-paper' },
+    { icon: <SiHuggingface />, name: 'Hugging Face', color: 'hover:bg-mustard' },
+    { icon: <SiScikitlearn />, name: 'scikit-learn', color: 'hover:bg-lavender' },
+    { icon: <SiLangchain />, name: 'LangChain', color: 'hover:bg-lavender' },
+    { icon: <ReactIcon />, name: 'React', color: 'hover:bg-orange hover:text-paper' },
+    { icon: <NodeIcon />, name: 'Node.js', color: 'hover:bg-navy hover:text-paper' },
+    { icon: <DiPostgresql />, name: 'PostgreSQL', color: 'hover:bg-navy hover:text-paper' },
   ];
 
   const techModalSections = [
     {
+      title: 'Machine Learning',
+      items: [
+        { name: 'PyTorch', icon: <SiPytorch /> },
+        { name: 'Hugging Face', icon: <SiHuggingface /> },
+        { name: 'scikit-learn', icon: <SiScikitlearn /> },
+        { name: 'NumPy', icon: <SiNumpy /> },
+        { name: 'pandas', icon: <SiPandas /> },
+        { name: 'Whisper fine-tuning', icon: <span className="text-[0.7rem] font-bold tracking-wide">ASR</span> },
+        { name: 'pyannote', icon: <span className="text-[0.7rem] font-bold tracking-wide">PYA</span> },
+      ],
+    },
+    {
       title: 'Languages',
       items: [
-        { name: 'Python', icon: <PythonIcon />, level: 82 },
-        { name: 'JavaScript', icon: <ViteIcon />, level: 78 },
-        { name: 'Java', icon: <span className="text-[0.65rem] font-bold tracking-wide">JAVA</span>, level: 60 },
-        { name: 'C', icon: <span className="text-[0.8rem] font-bold">C</span>, level: 58 },
-        { name: 'C++', icon: <span className="text-[0.7rem] font-bold">C++</span>, level: 55 },
-        { name: 'HTML', icon: <span className="text-[0.65rem] font-bold tracking-wide">HTML</span>, level: 85 },
-        { name: 'CSS', icon: <span className="text-[0.65rem] font-bold tracking-wide">CSS</span>, level: 82 },
+        { name: 'Python', icon: <PythonIcon /> },
+        { name: 'JavaScript', icon: <ViteIcon /> },
+        { name: 'Java', icon: <span className="text-[0.65rem] font-bold tracking-wide">JAVA</span> },
+        { name: 'C', icon: <span className="text-[0.8rem] font-bold">C</span> },
+        { name: 'C++', icon: <span className="text-[0.7rem] font-bold">C++</span> },
+        { name: 'HTML', icon: <span className="text-[0.65rem] font-bold tracking-wide">HTML</span> },
+        { name: 'CSS', icon: <span className="text-[0.65rem] font-bold tracking-wide">CSS</span> },
       ],
     },
     {
       title: 'Frontend',
       items: [
-        { name: 'React', icon: <ReactIcon />, level: 75 },
-        { name: 'Tailwind CSS', icon: <TailwindIcon />, level: 77 },
+        { name: 'React', icon: <ReactIcon /> },
+        { name: 'Tailwind CSS', icon: <TailwindIcon /> },
       ],
     },
     {
       title: 'Backend',
       items: [
-        { name: 'Node.js', icon: <NodeIcon />, level: 70 },
-        { name: 'Express', icon: <span className="text-[0.7rem] font-bold tracking-wide">ex</span>, level: 68 },
-        { name: 'Next.js', icon: <span className="text-[0.7rem] font-bold tracking-wide">N</span>, level: 64 }
+        { name: 'Node.js', icon: <NodeIcon /> },
+        { name: 'Express', icon: <span className="text-[0.7rem] font-bold tracking-wide">ex</span> },
+        { name: 'Next.js', icon: <span className="text-[0.7rem] font-bold tracking-wide">N</span> },
+        { name: 'Docker', icon: <SiDocker /> },
       ],
     },
     {
       title: 'Game Dev',
       items: [
-        { name: 'Unity 2D', icon: <FaUnity />, level: 50 },
-        { name: 'C#', icon: <span className="text-[0.75rem] font-bold">C#</span>, level: 55 },
-        { name: 'Animation Design', icon: <span className="text-[0.7rem] font-bold tracking-wide">AN</span>, level: 48 },
-        { name: 'Player Mechanics', icon: <span className="text-[0.7rem] font-bold tracking-wide">PM</span>, level: 52 },
+        { name: 'Unity 2D', icon: <FaUnity /> },
+        { name: 'C#', icon: <span className="text-[0.75rem] font-bold">C#</span> },
+        { name: 'Animation Design', icon: <span className="text-[0.7rem] font-bold tracking-wide">AN</span> },
+        { name: 'Player Mechanics', icon: <span className="text-[0.7rem] font-bold tracking-wide">PM</span> },
       ],
     },
     {
       title: 'Databases',
       items: [
-        { name: 'MongoDB', icon: <SiMongodb />, level: 68 },
-        { name: 'PostgreSQL', icon: <DiPostgresql />, level: 65 },
-        { name: 'QdrantDB', icon: <span className="text-sm font-bold">QD</span>, level: 58 },
-        { name: 'Neo4j', icon: <SiNeo4J />, level: 54 },
-        { name: 'mem0', icon: <span className="text-sm font-bold">mem0</span>, level: 50 },
+        { name: 'MongoDB', icon: <SiMongodb /> },
+        { name: 'PostgreSQL', icon: <DiPostgresql /> },
+        { name: 'QdrantDB', icon: <span className="text-sm font-bold">QD</span> },
+        { name: 'Neo4j', icon: <SiNeo4J /> },
+        { name: 'mem0', icon: <span className="text-sm font-bold">mem0</span> },
       ],
     },
     {
       title: 'AI / Orchestration',
       items: [
-        { name: 'LangChain', icon: <SiLangchain />, level: 62 },
-        { name: 'LangGraph', icon: <span className="text-[0.7rem] font-bold tracking-wide">LG</span>, level: 58 },
-        { name: 'n8n', icon: <SiN8N />, level: 55 },
+        { name: 'LangChain', icon: <SiLangchain /> },
+        { name: 'LangGraph', icon: <span className="text-[0.7rem] font-bold tracking-wide">LG</span> },
+        { name: 'n8n', icon: <SiN8N /> },
       ],
     },
   ];
 
   return (
     <>
-      <div className="min-h-screen md:h-screen bg-cream px-4 pb-4 pt-20 md:p-6 lg:p-8 overflow-y-auto md:overflow-hidden flex items-start md:items-center justify-center">
+      <div className="min-h-screen bg-cream px-4 pb-4 pt-20 md:p-6 lg:p-8 flex items-start md:items-center justify-center">
         <div className="nb-dots" aria-hidden="true"></div>
 
         <div className="w-full max-w-6xl mx-auto relative z-10">
@@ -246,18 +258,29 @@ const Portfolio = () => {
               <div className="flex-1 min-w-0">
                 <h2 className="text-lg md:text-xl lg:text-2xl text-ink mb-2">Who am I?</h2>
                 <p className="whoami-copy text-ink/85 leading-relaxed text-xs md:text-sm line-clamp-4 md:line-clamp-none transition-all duration-300">
-                  Hey! I'm a passionate <span className="text-navy font-bold whoami-underline">Software Developer</span> and
-                  <span className="text-violet font-bold whoami-underline"> ML Enthusiast</span> from Bangladesh.
-                  I love building intelligent systems and crafting beautiful web experiences.
-                  Currently diving deep into machine learning while creating awesome software solutions.
+                  I'm a CSE student at BUET moving from <span className="text-navy font-bold whoami-underline">software engineering</span> into
+                  <span className="text-violet font-bold whoami-underline"> AI/ML research</span>.
+                  I work on Bengali speech, MRI scans and language models.
                 </p>
+                <ul className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  {[
+                    ['10th of 107', 'teams at finding who spoke in Bengali audio, DL Sprint 4.0'],
+                    ['Top 10%', 'of 1,754 teams at predicting wildfire threats, WiDS Datathon 2026'],
+                    ['99.9% right', 'on 5-digit multiplication, by a Transformer I wrote from scratch'],
+                  ].map(([value, label]) => (
+                    <li key={value} className="border-2 border-ink rounded-md px-2.5 py-1.5 bg-cream">
+                      <span className="block font-display text-sm md:text-base text-ink">{value}</span>
+                      <span className="block text-[0.7rem] md:text-xs text-ink/85 leading-snug">{label}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
             {/* Decorative corner */}
             <div className="absolute top-3 right-3 w-[20%] max-w-[4rem] aspect-square border-t-[3px] border-r-[3px] border-ink rounded-tr-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
           </BentoCard>
 
-          {/* CURRENTLY LEARNING */}
+          {/* RESEARCH INTERESTS */}
           <BentoCard index={6} className="currently-learning group bg-lavender">
             <div className="h-full flex flex-col">
               <h3 className="text-[clamp(0.875rem,2vw,1.125rem)] text-ink mb-2 flex items-center gap-2">
@@ -268,13 +291,14 @@ const Portfolio = () => {
                   loading="lazy"
                   decoding="async"
                 />
-                Currently Learning
+                Research interests
               </h3>
               <div className="flex-1 flex flex-col justify-center gap-[clamp(0.35rem,1.5vh,0.625rem)]">
                 {[
-                  { name: 'Supervised Learning' },
-                  { name: 'LLMs & RAG' },
-                  { name: 'MCP servers' },
+                  { name: 'Bengali speech recognition' },
+                  { name: 'MRI image reconstruction' },
+                  { name: 'How small Transformers learn' },
+                  { name: 'Catching made-up AI answers' },
                 ].map((item, i) => (
                   <div key={i} className="flex items-center gap-2">
                     <span className="inline-block w-2.5 h-2.5 bg-ink rounded-sm flex-shrink-0"></span>
@@ -337,22 +361,29 @@ const Portfolio = () => {
                   <BlogIcon className="w-4 h-4" />
                 </a>
                 {/* bump ?v= whenever the CV changes so browsers drop their cached copy */}
-                <a href="/Pritom_Biswas_CV.pdf?v=20260928" target="_blank" rel="noreferrer" className="contact-pill" title="CV" aria-label="Open my CV">
+                <a href="/Pritom_Biswas_CV.pdf?v=20261224" target="_blank" rel="noreferrer" className="contact-pill" title="CV" aria-label="Open my CV">
                   <FaFileAlt className="w-4 h-4" />
                 </a>
               </div>
             </div>
           </BentoCard>
 
-          {/* QUOTES */}
+          {/* PUBLICATION (keeps the .quotes grid slot) */}
           <BentoCard index={3} className="quotes group bg-orange text-paper">
-            <div className="flex flex-col justify-center h-full relative">
-              <QuoteIcon className="w-[clamp(1.5rem,4vw,2.5rem)] h-[clamp(1.5rem,4vw,2.5rem)] text-ink mb-2 group-hover:-rotate-6 transition-transform" />
-              <blockquote className="font-display text-[clamp(0.875rem,2vw,1.25rem)] text-paper leading-snug">
-                "Stay hungry, stay foolish."
-              </blockquote>
-              <p className="text-ink font-bold mt-2 text-[clamp(0.625rem,1.2vw,0.875rem)]">— Steve Jobs</p>
-            </div>
+            <a
+              href="https://arxiv.org/abs/2603.03158"
+              target="_blank"
+              rel="noreferrer"
+              className="flex flex-col justify-center h-full"
+              aria-label="Read our paper on arXiv: Bengali long-form speech transcription and speaker diarization"
+            >
+              <SiArxiv className="w-[clamp(1.5rem,4vw,2.5rem)] h-[clamp(1.5rem,4vw,2.5rem)] text-ink mb-2 group-hover:-rotate-6 transition-transform" />
+              <span className="text-ink font-bold uppercase tracking-[0.12em] text-[clamp(0.6rem,1.1vw,0.75rem)]">First paper, 2026</span>
+              <span className="font-display text-[clamp(0.875rem,1.7vw,1.15rem)] text-paper leading-snug mt-1">
+                Turning long Bengali recordings into who said what
+              </span>
+              <span className="text-ink font-bold mt-2 text-[clamp(0.625rem,1.2vw,0.875rem)] underline underline-offset-4">Read it on arXiv</span>
+            </a>
           </BentoCard>
 
           {/* TECHNOLOGIES */}
@@ -411,7 +442,7 @@ const Portfolio = () => {
                 <div className="education-item">
                   <div className="flex items-start justify-between gap-2">
                     <div className="text-ink/70 text-xs font-bold uppercase tracking-wider">Experience</div>
-                    <span className="nb-chip">05/01/2025 - Ongoing</span>
+                    <span className="nb-chip">Jan 2025 - Ongoing</span>
                   </div>
                   <div className="text-ink font-bold text-sm mt-1 truncate">Free Pixel Games Ltd.</div>
                 </div>
@@ -455,7 +486,7 @@ const Portfolio = () => {
               ))}
 
               <div className="tech-modal__section">
-                <h4 className="tech-modal__title">Machine Learning</h4>
+                <h4 className="tech-modal__title">ML Foundations</h4>
                 <div className="tech-modal__items text-sm text-ink leading-6">
                   Familiar with CNNs, RNN/LSTMs, attention mechanisms, transformers, optimization, and evaluation.
                 </div>
@@ -521,9 +552,9 @@ const Portfolio = () => {
                   <div className="education-item">
                     <div className="flex justify-between items-start gap-2 flex-wrap">
                       <h4 className="text-ink font-bold text-sm">Free Pixel Games Ltd.</h4>
-                      <span className="nb-chip">05/01/2025 - Ongoing</span>
+                      <span className="nb-chip">Jan 2025 - Ongoing</span>
                     </div>
-                    <p className="text-ink/70 text-xs mt-0.5 font-semibold">Junior Software Developer</p>
+                    <p className="text-ink/70 text-xs mt-0.5 font-semibold">Software Developer</p>
                   </div>
                 </div>
               </div>

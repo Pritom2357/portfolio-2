@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { GithubIcon, LinkedInIcon, MailIcon, BriefcaseIcon } from './Icons';
+import { SiHuggingface } from 'react-icons/si';
 import me from '../assets/me-contact.png';
 import emailjs from '@emailjs/browser';
 const KaggleIcon = ({ className = "w-5 h-5" }) => (
@@ -67,6 +68,12 @@ const contactLinks = [
     value: 'kaggle.com/pritom2357',
     href: 'https://www.kaggle.com/pritom2357',
   },
+  {
+    icon: <SiHuggingface className="w-5 h-5" />,
+    label: 'Hugging Face',
+    value: 'huggingface.co/pritombiswas9999',
+    href: 'https://huggingface.co/pritombiswas9999',
+  },
 ];
 
 const Contact = () => {
@@ -114,7 +121,7 @@ const Contact = () => {
               </div>
               <div className="flex-1 text-center md:text-left">
                 <h1 className="text-3xl md:text-4xl text-ink mb-2">Pritom Biswas</h1>
-                <p className="inline-block text-base md:text-lg font-bold text-paper bg-navy border-2 border-ink px-3 py-1 rounded-md shadow-nb-sm">Software Developer & ML Enthusiast</p>
+                <p className="inline-block text-base md:text-lg font-bold text-paper bg-navy border-2 border-ink px-3 py-1 rounded-md shadow-nb-sm">Software Engineer → AI/ML Researcher</p>
               </div>
             </div>
           </BentoCard>
@@ -148,21 +155,19 @@ const Contact = () => {
           <BentoCard delay={400} className="bg-lavender">
             <h2 className="text-xl text-ink mb-4 flex items-center gap-2">
               <BriefcaseIcon className="w-5 h-5 text-violet" />
-              What I did previously
+              What I work on
             </h2>
             <div className="space-y-3 text-sm text-ink leading-relaxed">
               <p>
-                With <strong className="font-bold">2+ years of development experience</strong>, I bring a proven track record of delivering quality software solutions. Currently working part-time at <strong className="font-bold text-navy">Free Pixel Games Ltd.</strong> for nearly a year.
-              </p>
-              <p>
-                I've honed my skills in <strong className="font-bold text-violet">teamwork and collaboration</strong>, working on diverse projects including:
+                I work part-time as a <strong className="font-bold text-navy">software developer at Free Pixel Games Ltd.</strong>, since January 2025, and spend the rest of my time on <strong className="font-bold text-violet">machine learning research</strong>.
               </p>
               <ul className="space-y-2 ml-1">
                 {[
-                  ['WordPress & Shopify', 'theme development'],
-                  ['Analytics tools', 'development'],
-                  ['AI image editor', 'application'],
-                  ['n8n workflows', 'automation'],
+                  ['Bengali speech:', 'turning long recordings into who said what. Our paper is on arXiv'],
+                  ['MRI scans:', 'rebuilding brain images from raw scanner signals'],
+                  ['Language models:', 'a Transformer that learned to multiply, and a checker for made-up Bengali answers'],
+                  ['Apps:', 'a coach for spoken English, a prescription reader, and an analytics tool at work'],
+                  ['Open source:', 'fixes merged into Dreamshift and PictoPy'],
                 ].map(([bold, rest]) => (
                   <li key={bold} className="flex items-start gap-2">
                     <span className="inline-block w-2.5 h-2.5 mt-1.5 bg-ink rounded-sm flex-shrink-0"></span>
@@ -171,7 +176,7 @@ const Contact = () => {
                 ))}
               </ul>
               <p>
-                Currently expanding my expertise into <strong className="font-bold text-navy">MCP servers</strong> and advanced <strong className="font-bold text-orange">AI integrations</strong>. I'm passionate about learning and quickly adapting to new technologies.
+                I'm looking for <strong className="font-bold text-navy">research collaborations</strong> and <strong className="font-bold text-violet">AI/ML roles</strong>. If you're working on speech, medical imaging or LLMs, write to me.
               </p>
             </div>
           </BentoCard>
