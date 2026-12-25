@@ -129,7 +129,7 @@ const Contact = () => {
                 <h1 className="text-3xl md:text-4xl text-ink mb-2">Pritom Biswas</h1>
                 <p className="inline-block text-base md:text-lg font-bold text-paper bg-navy border-2 border-ink px-3 py-1 rounded-md shadow-nb-sm">Software Engineer → AI/ML Researcher</p>
                 <p className="mt-4 text-base md:text-lg text-ink italic">
-                  If you can't find me in my room, ask the road. I'll be somewhere on it, running.
+                  Some runs need a GPU. Others need a road.
                 </p>
               </div>
             </div>
