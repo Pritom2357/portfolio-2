@@ -18,7 +18,7 @@
     "imageBg": "#f2c14d",
     "problem": "Turning short, clean speech into text is easy today. An hour of noisy Bengali talk with several speakers is much harder.",
     "solution": "A system that separates voices from background noise, writes down the speech, and marks who spoke when.",
-    "thinking": "Clean the sound first, cut it where people pause, then remove phrases the model repeats by mistake.",
+    "thinking": "Cut the talk where people pause, using a model trained on Bengali speech, then remove phrases the model repeats by mistake.",
     "result": "10th of 107 teams for finding who spoke, 29th of 124 for the text (DL Sprint 4.0). We published it as a co-authored paper.",
     "team": "Epshita Jahan, Khandoker Md Tanjinul Islam, Tafsir Al Nafin",
     "tags": ["PyTorch", "Whisper", "pyannote", "Demucs", "Speech"],
@@ -105,6 +105,7 @@
     "solution": "An app that reads a photo of your prescription or report and explains it in simple words. It also checks if your medicines clash.",
     "thinking": "Health answers must be checkable, so the app looks things up in medical sources and shows where each answer came from.",
     "result": "A working team project. I merged 20 pull requests: the server, the prescription reader and the report analyser.",
+    "team": "Ananta Debnath, Tafsir Al Nafin, Shadman Sami Shanon",
     "tags": ["Node.js", "Python", "PostgreSQL", "LangChain", "RAG"],
     "links": [{ "label": "GitHub", "url": "https://github.com/summertimesadness555349/RxSense" }]
   },
@@ -174,9 +175,9 @@
     "problem": "In an online shop, one slow or crashed part can sell the same item twice or lose an order.",
     "solution": "A shop backend split into small services that keep the stock right even when one of them fails.",
     "thinking": "Break it on purpose. We added delays and lost replies, then made every retry check first whether the item was already reserved.",
-    "result": "A hackathon project for BUET CSE Fest 2026 that tests and deploys itself. I wrote 35 of the 58 commits.",
+    "result": "With both faults switched on, 28 of 28 test orders went through and the stock stayed right. Made for a hackathon at BUET CSE Fest 2026. I wrote 35 of the 58 commits.",
     "team": "Epshita Jahan, Khandoker Md Tanjinul Islam",
-    "tags": ["Node.js", "PostgreSQL", "Kafka", "Docker", "Prometheus"],
+    "tags": ["Node.js", "PostgreSQL", "Docker", "Prometheus"],
     "links": [{ "label": "GitHub", "url": "https://github.com/Short-Potatoes/Valerix" }]
   },
   {
