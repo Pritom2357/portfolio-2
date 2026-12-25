@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { GithubIcon, LinkedInIcon, MailIcon, BriefcaseIcon } from './Icons';
-import { SiHuggingface } from 'react-icons/si';
+import { SiHuggingface, SiStrava } from 'react-icons/si';
 import me from '../assets/me-contact.png';
 import emailjs from '@emailjs/browser';
 const KaggleIcon = ({ className = "w-5 h-5" }) => (
@@ -74,6 +74,12 @@ const contactLinks = [
     value: 'huggingface.co/pritombiswas9999',
     href: 'https://huggingface.co/pritombiswas9999',
   },
+  {
+    icon: <SiStrava className="w-5 h-5" />,
+    label: 'Strava',
+    value: 'See my runs',
+    href: 'https://www.strava.com/athletes/1648894757',
+  },
 ];
 
 const Contact = () => {
@@ -122,6 +128,9 @@ const Contact = () => {
               <div className="flex-1 text-center md:text-left">
                 <h1 className="text-3xl md:text-4xl text-ink mb-2">Pritom Biswas</h1>
                 <p className="inline-block text-base md:text-lg font-bold text-paper bg-navy border-2 border-ink px-3 py-1 rounded-md shadow-nb-sm">Software Engineer → AI/ML Researcher</p>
+                <p className="mt-4 text-base md:text-lg text-ink italic">
+                  If you can't find me in my room, ask the road. I'll be somewhere on it, running.
+                </p>
               </div>
             </div>
           </BentoCard>
